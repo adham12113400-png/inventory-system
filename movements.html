@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        حركات المخزون | نظام إدارة المخزون
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="movements.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+    القائمة الجانبية
+    ========================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- شعار النظام -->
+
+        
+
+
+            <Img src="image\DR Khaled.png"
+             class="profile-image"
+            width="50px"> 
+
+            <div>
+
+
+                <h2>
+
+                  
+
+                </h2>
+
+
+                <p>
+
+                   
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- روابط النظام -->
+
+        <nav class="sidebar-menu">
+
+
+            <a
+                href="dashboard.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    🏠
+
+                </span>
+
+                لوحة التحكم
+
+            </a>
+
+
+
+            <a
+                href="products.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    📦
+
+                </span>
+
+                إدارة الأصناف
+
+            </a>
+
+
+
+            <a
+                href="movements.html"
+                class="menu-link active"
+            >
+
+                <span>
+
+                    🔄
+
+                </span>
+
+                حركات المخزون
+
+            </a>
+
+
+
+            <a
+                href="reports.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    📊
+
+                </span>
+
+                التقارير
+
+            </a>
+
+
+
+            <a
+                href="settings.html"
+                class="menu-link admin-link"
+            >
+
+                <span>
+
+                    ⚙️
+
+                </span>
+
+                إعدادات النظام
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- بيانات المستخدم -->
+
+        <div class="sidebar-user">
+
+
+            <div class="user-avatar">
+
+                👤
+
+            </div>
+
+
+            <div>
+
+
+                <strong id="sidebarUserName">
+
+                    مدير النظام
+
+                </strong>
+
+
+                <p id="sidebarUserRole">
+
+                    مسؤول النظام
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =========================
+    محتوى الصفحة
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- رأس الصفحة -->
+
+        <header class="topbar">
+
+
+            <div>
+
+
+                <p class="page-small-title">
+
+                    تسجيل ومتابعة حركة المخزون
+
+                </p>
+
+
+                <h1>
+
+                    حركات المخزون
+
+                </h1>
+
+
+            </div>
+
+
+            <a
+                href="dashboard.html"
+                class="back-button"
+            >
+
+                ← العودة للوحة التحكم
+
+            </a>
+
+
+        </header>
+
+
+
+        <!-- =========================
+        بطاقات الإحصائيات
+        ========================== -->
+
+        <section class="statistics">
+
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    🔄
+
+                </div>
+
+
+                <div>
+
+
+                    <p>
+
+                        إجمالي الحركات
+
+                    </p>
+
+
+                    <h2 id="totalMovements">
+
+                        0
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    ➕
+
+                </div>
+
+
+                <div>
+
+
+                    <p>
+
+                        إجمالي التوريد
+
+                    </p>
+
+
+                    <h2 id="totalIn">
+
+                        0
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    ➖
+
+                </div>
+
+
+                <div>
+
+
+                    <p>
+
+                        إجمالي الصرف
+
+                    </p>
+
+
+                    <h2 id="totalOut">
+
+                        0
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        تسجيل حركة جديدة
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="card-title">
+
+
+                <div>
+
+
+                    <p>
+
+                        إضافة حركة للمخزون
+
+                    </p>
+
+
+                    <h2>
+
+                        ➕ تسجيل حركة جديدة
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <form id="movementForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- اختيار الصنف -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            الصنف
+
+                        </label>
+
+
+                        <select
+                            id="movementProduct"
+                            required
+                        >
+
+
+                            <option value="">
+
+                                اختر الصنف
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+
+                    <!-- نوع الحركة -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            نوع الحركة
+
+                        </label>
+
+
+                        <select
+                            id="movementType"
+                            required
+                        >
+
+
+                            <option value="in">
+
+                                ➕ توريد
+
+                            </option>
+
+
+                            <option value="out">
+
+                                ➖ صرف
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+
+                    <!-- الكمية -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            الكمية
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="movementQuantity"
+                            min="1"
+                            placeholder="أدخل الكمية"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- التاريخ -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            التاريخ
+
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="movementDate"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- الوقت -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            الوقت
+
+                        </label>
+
+
+                        <input
+                            type="time"
+                            id="movementTime"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- المستلم -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            المستلم / الجهة
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="movementReceiver"
+                            placeholder="اسم المستلم أو الجهة"
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- ملاحظات -->
+
+                    <div class="input-group notes-group">
+
+
+                        <label>
+
+                            ملاحظات
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="movementNotes"
+                            placeholder="أي تفاصيل إضافية"
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="main-button"
+                >
+
+                    💾 تسجيل الحركة
+
+                </button>
+
+
+            </form>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        البحث والفلترة
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="card-title">
+
+
+                <div>
+
+
+                    <p>
+
+                        الوصول إلى الحركات
+
+                    </p>
+
+
+                    <h2>
+
+                        🔎 البحث والفلترة
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="filter-grid">
+
+
+                <!-- البحث -->
+
+                <input
+                    type="text"
+                    id="searchMovement"
+                    placeholder="ابحث باسم الصنف أو الكود أو المستلم"
+                >
+
+
+
+                <!-- نوع الحركة -->
+
+                <select
+                    id="filterType"
+                >
+
+
+                    <option value="all">
+
+                        كل الحركات
+
+                    </option>
+
+
+                    <option value="in">
+
+                        التوريدات فقط
+
+                    </option>
+
+
+                    <option value="out">
+
+                        الصرف فقط
+
+                    </option>
+
+
+                </select>
+
+
+
+                <!-- من تاريخ -->
+
+                <input
+                    type="date"
+                    id="filterFromDate"
+                >
+
+
+
+                <!-- إلى تاريخ -->
+
+                <input
+                    type="date"
+                    id="filterToDate"
+                >
+
+
+
+                <!-- مسح الفلاتر -->
+
+                <button
+                    id="clearFilters"
+                    type="button"
+                    class="secondary-button"
+                >
+
+                    عرض الكل
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        سجل الحركات
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="table-header">
+
+
+                <div>
+
+
+                    <p>
+
+                        جميع عمليات التوريد والصرف
+
+                    </p>
+
+
+                    <h2>
+
+                        📋 سجل الحركات
+
+                    </h2>
+
+
+                </div>
+
+
+                <div class="table-count">
+
+
+                    عدد الحركات:
+
+                    <strong id="movementsCount">
+
+                        0
+
+                    </strong>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+
+                        <tr>
+
+
+                            <th>
+
+                                رقم الحركة
+
+                            </th>
+
+
+                            <th>
+
+                                التاريخ
+
+                            </th>
+
+
+                            <th>
+
+                                الوقت
+
+                            </th>
+
+
+                            <th>
+
+                                كود الصنف
+
+                            </th>
+
+
+                            <th>
+
+                                اسم الصنف
+
+                            </th>
+
+
+                            <th>
+
+                                النوع
+
+                            </th>
+
+
+                            <th>
+
+                                الكمية
+
+                            </th>
+
+
+                            <th>
+
+                                المستلم / الجهة
+
+                            </th>
+
+
+                            <th>
+
+                                المستخدم
+
+                            </th>
+
+
+                            <th>
+
+                                ملاحظات
+
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody id="movementsTable">
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <script src="movements.js"></script>
+
+
+</body>
+
+</html>

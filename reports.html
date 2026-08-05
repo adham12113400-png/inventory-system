@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        التقارير | نظام إدارة المخزون
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="reports.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+    القائمة الجانبية
+    ========================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- شعار النظام -->
+
+        <div class="sidebar-logo">
+
+
+          <Img src="image\DR Khaled.png"
+             class="profile-image"
+            width="50px"> 
+            <div>
+
+
+                <h2>
+
+                   
+
+                </h2>
+
+
+                <p>
+
+                   
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- روابط النظام -->
+
+        <nav class="sidebar-menu">
+
+
+            <a
+                href="dashboard.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    🏠
+
+                </span>
+
+                لوحة التحكم
+
+            </a>
+
+
+
+            <a
+                href="products.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    📦
+
+                </span>
+
+                إدارة الأصناف
+
+            </a>
+
+
+
+            <a
+                href="movements.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    🔄
+
+                </span>
+
+                حركات المخزون
+
+            </a>
+
+
+
+            <a
+                href="reports.html"
+                class="menu-link active"
+            >
+
+                <span>
+
+                    📊
+
+                </span>
+
+                التقارير
+
+            </a>
+
+
+
+            <a
+                href="settings.html"
+                class="menu-link admin-link"
+            >
+
+                <span>
+
+                    ⚙️
+
+                </span>
+
+                إعدادات النظام
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- بيانات المستخدم -->
+
+        <div class="sidebar-user">
+
+
+            <div class="user-avatar">
+
+                👤
+
+            </div>
+
+
+            <div>
+
+
+                <strong id="sidebarUserName">
+
+                    مدير النظام
+
+                </strong>
+
+
+                <p id="sidebarUserRole">
+
+                    مسؤول النظام
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =========================
+    محتوى الصفحة
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- رأس الصفحة -->
+
+        <header class="topbar">
+
+
+            <div>
+
+
+                <p class="page-small-title">
+
+                    تحليل ومتابعة بيانات المخزون
+
+                </p>
+
+
+                <h1>
+
+                    التقارير والإحصائيات
+
+                </h1>
+
+
+            </div>
+
+
+            <button
+                id="printReport"
+                class="print-button"
+            >
+
+                🖨️ طباعة التقرير
+
+            </button>
+
+
+        </header>
+
+
+
+        <!-- =========================
+        الإحصائيات العامة
+        ========================== -->
+
+        <section class="statistics">
+
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    📦
+
+                </div>
+
+
+                <div>
+
+
+                    <p>
+
+                        إجمالي الأصناف
+
+                    </p>
+
+
+                    <h2 id="totalProducts">
+
+                        0
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    📊
+
+                </div>
+
+
+                <div>
+
+
+                    <p>
+
+                        إجمالي الكميات
+
+                    </p>
+
+
+                    <h2 id="totalQuantity">
+
+                        0
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    ⚠️
+
+                </div>
+
+
+                <div>
+
+
+                    <p>
+
+                        أصناف منخفضة
+
+                    </p>
+
+
+                    <h2 id="lowStock">
+
+                        0
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    ❌
+
+                </div>
+
+
+                <div>
+
+
+                    <p>
+
+                        أصناف نافدة
+
+                    </p>
+
+
+                    <h2 id="outOfStock">
+
+                        0
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        ملخص الحركات
+        ========================== -->
+
+        <section class="movement-summary">
+
+
+            <div class="summary-card">
+
+
+                <div class="summary-icon">
+
+                    🔄
+
+                </div>
+
+
+                <div>
+
+
+                    <p>
+
+                        إجمالي الحركات
+
+                    </p>
+
+
+                    <h2 id="totalMovements">
+
+                        0
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="summary-card in-card">
+
+
+                <div class="summary-icon">
+
+                    ➕
+
+                </div>
+
+
+                <div>
+
+
+                    <p>
+
+                        إجمالي التوريد
+
+                    </p>
+
+
+                    <h2 id="totalIn">
+
+                        0
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="summary-card out-card">
+
+
+                <div class="summary-icon">
+
+                    ➖
+
+                </div>
+
+
+                <div>
+
+
+                    <p>
+
+                        إجمالي الصرف
+
+                    </p>
+
+
+                    <h2 id="totalOut">
+
+                        0
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        فلترة التقرير بالتاريخ
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="card-title">
+
+
+                <p>
+
+                    تحديد الفترة المطلوبة
+
+                </p>
+
+
+                <h2>
+
+                    📅 تقرير حسب التاريخ
+
+                </h2>
+
+
+            </div>
+
+
+            <div class="date-filter">
+
+
+                <div>
+
+
+                    <label>
+
+                        من تاريخ
+
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="reportFromDate"
+                    >
+
+
+                </div>
+
+
+
+                <div>
+
+
+                    <label>
+
+                        إلى تاريخ
+
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="reportToDate"
+                    >
+
+
+                </div>
+
+
+
+                <button
+                    id="generateReport"
+                    class="main-button"
+                >
+
+                    إنشاء التقرير
+
+                </button>
+
+
+
+                <button
+                    id="showAllReports"
+                    class="secondary-button"
+                >
+
+                    عرض كل البيانات
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        ملخص الفترة
+        ========================== -->
+
+        <section class="period-summary">
+
+
+            <div>
+
+
+                <span>
+
+                    عدد الحركات
+
+                </span>
+
+
+                <strong
+                    id="periodMovements"
+                >
+
+                    0
+
+                </strong>
+
+
+            </div>
+
+
+
+            <div>
+
+
+                <span>
+
+                    كميات التوريد
+
+                </span>
+
+
+                <strong
+                    id="periodIn"
+                >
+
+                    0
+
+                </strong>
+
+
+            </div>
+
+
+
+            <div>
+
+
+                <span>
+
+                    كميات الصرف
+
+                </span>
+
+
+                <strong
+                    id="periodOut"
+                >
+
+                    0
+
+                </strong>
+
+
+            </div>
+
+
+
+            <div>
+
+
+                <span>
+
+                    صافي التغير
+
+                </span>
+
+
+                <strong
+                    id="netChange"
+                >
+
+                    0
+
+                </strong>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        تقرير الأصناف منخفضة المخزون
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="table-header">
+
+
+                <div>
+
+
+                    <p>
+
+                        الأصناف التي تحتاج متابعة
+
+                    </p>
+
+
+                    <h2>
+
+                        ⚠️ الأصناف منخفضة المخزون
+
+                    </h2>
+
+
+                </div>
+
+
+                <span class="table-count">
+
+
+                    العدد:
+
+                    <strong
+                        id="lowProductsCount"
+                    >
+
+                        0
+
+                    </strong>
+
+
+                </span>
+
+
+            </div>
+
+
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+
+                        <tr>
+
+
+                            <th>
+
+                                كود الصنف
+
+                            </th>
+
+
+                            <th>
+
+                                اسم الصنف
+
+                            </th>
+
+
+                            <th>
+
+                                المنشأ
+
+                            </th>
+
+
+                            <th>
+
+                                الرصيد
+
+                            </th>
+
+
+                            <th>
+
+                                الحالة
+
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody
+                        id="lowStockTable"
+                    >
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        تقرير الحركات
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="table-header">
+
+
+                <div>
+
+
+                    <p>
+
+                        الحركات داخل الفترة المحددة
+
+                    </p>
+
+
+                    <h2>
+
+                        📋 تقرير حركات المخزون
+
+                    </h2>
+
+
+                </div>
+
+
+                <span class="table-count">
+
+
+                    الحركات:
+
+                    <strong
+                        id="reportMovementsCount"
+                    >
+
+                        0
+
+                    </strong>
+
+
+                </span>
+
+
+            </div>
+
+
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+
+                        <tr>
+
+
+                            <th>
+
+                                رقم الحركة
+
+                            </th>
+
+
+                            <th>
+
+                                التاريخ
+
+                            </th>
+
+
+                            <th>
+
+                                الوقت
+
+                            </th>
+
+
+                            <th>
+
+                                الصنف
+
+                            </th>
+
+
+                            <th>
+
+                                النوع
+
+                            </th>
+
+
+                            <th>
+
+                                الكمية
+
+                            </th>
+
+
+                            <th>
+
+                                المستلم
+
+                            </th>
+
+
+                            <th>
+
+                                المستخدم
+
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody
+                        id="reportMovementsTable"
+                    >
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <script
+        src="reports.js"
+    ></script>
+
+
+</body>
+
+</html>

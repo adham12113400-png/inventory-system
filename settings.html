@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        إعدادات النظام | إدارة المخزون
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="settings.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+    القائمة الجانبية
+    ========================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- شعار النظام -->
+
+        <div class="sidebar-logo">
+
+ <Img src="image\DR Khaled.png"
+             class="profile-image"
+            width="50px"> 
+
+
+                
+
+            
+
+                </h2>
+
+
+                <p>
+
+                   
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- روابط النظام -->
+
+        <nav class="sidebar-menu">
+
+
+            <a
+                href="dashboard.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    🏠
+
+                </span>
+
+                لوحة التحكم
+
+            </a>
+
+
+
+            <a
+                href="products.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    📦
+
+                </span>
+
+                إدارة الأصناف
+
+            </a>
+
+
+
+            <a
+                href="movements.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    🔄
+
+                </span>
+
+                حركات المخزون
+
+            </a>
+
+
+
+            <a
+                href="reports.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    📊
+
+                </span>
+
+                التقارير
+
+            </a>
+
+
+
+            <a
+                href="settings.html"
+                class="menu-link active"
+            >
+
+                <span>
+
+                    ⚙️
+
+                </span>
+
+                إعدادات النظام
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- بيانات المستخدم -->
+
+        <div class="sidebar-user">
+
+
+            <div class="user-avatar">
+
+                👤
+
+            </div>
+
+
+            <div>
+
+
+                <strong id="sidebarUserName">
+
+                    مدير النظام
+
+                </strong>
+
+
+                <p id="sidebarUserRole">
+
+                    مسؤول النظام
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =========================
+    محتوى الصفحة
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- رأس الصفحة -->
+
+        <header class="topbar">
+
+
+            <div>
+
+
+                <p class="page-small-title">
+
+                    تخصيص وإدارة النظام
+
+                </p>
+
+
+                <h1>
+
+                    ⚙️ إعدادات النظام
+
+                </h1>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =========================
+        بيانات الشركة
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="card-title">
+
+
+                <p>
+
+                    المعلومات التي تظهر داخل النظام
+
+                </p>
+
+
+                <h2>
+
+                    🏢 بيانات الشركة والنظام
+
+                </h2>
+
+
+            </div>
+
+
+            <form id="systemSettingsForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- اسم الشركة -->
+
+                    <div>
+
+
+                        <label>
+
+                            اسم الشركة
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="companyName"
+                            placeholder="مثال: شركة دكتور خالد"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- اسم النظام -->
+
+                    <div>
+
+
+                        <label>
+
+                            اسم النظام
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="systemName"
+                            placeholder="مثال: نظام إدارة المخزون"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- حد المخزون المنخفض -->
+
+                    <div>
+
+
+                        <label>
+
+                            حد المخزون المنخفض
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="lowStockLimit"
+                            min="0"
+                            value="5"
+                            required
+                        >
+
+
+                        <small>
+
+                            سيظهر تنبيه عندما يصل
+                            رصيد الصنف إلى هذا الرقم
+                            أو أقل.
+
+                        </small>
+
+
+                    </div>
+
+
+
+                    <!-- العملة -->
+
+                    <div>
+
+
+                        <label>
+
+                            العملة
+
+                        </label>
+
+
+                        <select id="systemCurrency">
+
+
+                            <option value="EGP">
+
+                                جنيه مصري (EGP)
+
+                            </option>
+
+
+                            <option value="USD">
+
+                                دولار أمريكي (USD)
+
+                            </option>
+
+
+                            <option value="SAR">
+
+                                ريال سعودي (SAR)
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="main-button"
+                >
+
+                    💾 حفظ الإعدادات
+
+                </button>
+
+
+            </form>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        إضافة مستخدم
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="card-title">
+
+
+                <p>
+
+                    إنشاء حساب جديد داخل النظام
+
+                </p>
+
+
+                <h2>
+
+                    👤 إضافة مستخدم
+
+                </h2>
+
+
+            </div>
+
+
+            <form id="userForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- اسم المستخدم -->
+
+                    <div>
+
+
+                        <label>
+
+                            الاسم
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="userName"
+                            placeholder="اسم الموظف"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- اسم الدخول -->
+
+                    <div>
+
+
+                        <label>
+
+                            اسم المستخدم
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="مثال: ahmed"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- كلمة المرور -->
+
+                    <div>
+
+
+                        <label>
+
+                            كلمة المرور
+
+                        </label>
+
+
+                        <input
+                            type="password"
+                            id="userPassword"
+                            placeholder="أدخل كلمة المرور"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- الصلاحية -->
+
+                    <div>
+
+
+                        <label>
+
+                            الصلاحية
+
+                        </label>
+
+
+                        <select id="userRole">
+
+
+                            <option value="employee">
+
+                                موظف
+
+                            </option>
+
+
+                            <option value="admin">
+
+                                مدير النظام
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="main-button"
+                >
+
+                    ➕ إضافة المستخدم
+
+                </button>
+
+
+            </form>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        قائمة المستخدمين
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="table-header">
+
+
+                <div>
+
+
+                    <p>
+
+                        المستخدمون المسجلون داخل النظام
+
+                    </p>
+
+
+                    <h2>
+
+                        👥 إدارة المستخدمين
+
+                    </h2>
+
+
+                </div>
+
+
+                <span class="table-count">
+
+
+                    العدد:
+
+                    <strong id="usersCount">
+
+                        0
+
+                    </strong>
+
+
+                </span>
+
+
+            </div>
+
+
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+
+                        <tr>
+
+
+                            <th>
+
+                                الاسم
+
+                            </th>
+
+
+                            <th>
+
+                                اسم المستخدم
+
+                            </th>
+
+
+                            <th>
+
+                                الصلاحية
+
+                            </th>
+
+
+                            <th>
+
+                                الإجراءات
+
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody id="usersTable">
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        منطقة الخطر
+        ========================== -->
+
+        <section class="card danger-section">
+
+
+            <div class="card-title">
+
+
+                <p>
+
+                    إجراءات لا يمكن التراجع عنها
+
+                </p>
+
+
+                <h2>
+
+                    ⚠️ إدارة بيانات النظام
+
+                </h2>
+
+
+            </div>
+
+
+            <div class="danger-content">
+
+
+                <div>
+
+
+                    <strong>
+
+                        حذف جميع بيانات المخزون
+
+                    </strong>
+
+
+                    <p>
+
+                        سيتم حذف جميع الأصناف
+                        والحركات المسجلة نهائيًا.
+
+                    </p>
+
+
+                </div>
+
+
+                <button
+                    id="deleteInventoryData"
+                    class="danger-button"
+                >
+
+                    🗑️ حذف بيانات المخزون
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <script
+        src="settings.js"
+    ></script>
+
+
+</body>
+
+</html>

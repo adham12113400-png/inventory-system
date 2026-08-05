@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        إدارة الأصناف | نظام إدارة المخزون
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="products.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+    القائمة الجانبية
+    ========================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-logo">
+
+
+           <Img src="image\DR Khaled.png"
+             class="profile-image"
+            width="50px"> 
+
+
+            <div>
+
+
+                <h2>
+
+                   
+                </h2>
+
+
+                <p>
+
+                  
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- روابط النظام -->
+
+        <nav class="sidebar-menu">
+
+
+            <a
+                href="dashboard.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    🏠
+
+                </span>
+
+                لوحة التحكم
+
+            </a>
+
+
+
+            <a
+                href="products.html"
+                class="menu-link active"
+            >
+
+                <span>
+
+                    📦
+
+                </span>
+
+                إدارة الأصناف
+
+            </a>
+
+
+
+            <a
+                href="movements.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    🔄
+
+                </span>
+
+                حركات المخزون
+
+            </a>
+
+
+
+            <a
+                href="reports.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    📊
+
+                </span>
+
+                التقارير
+
+            </a>
+
+
+
+            <a
+                href="settings.html"
+                class="menu-link admin-link"
+            >
+
+                <span>
+
+                    ⚙️
+
+                </span>
+
+                إعدادات النظام
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- بيانات المستخدم -->
+
+        <div class="sidebar-user">
+
+
+            <div class="user-avatar">
+
+                👤
+
+            </div>
+
+
+            <div>
+
+
+                <strong id="sidebarUserName">
+
+                    مدير النظام
+
+                </strong>
+
+
+                <p id="sidebarUserRole">
+
+                    مسؤول النظام
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =========================
+    محتوى الصفحة
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- رأس الصفحة -->
+
+        <header class="topbar">
+
+
+            <div>
+
+
+                <p class="page-small-title">
+
+                    إدارة بيانات المخزون
+
+                </p>
+
+
+                <h1>
+
+                    إدارة الأصناف
+
+                </h1>
+
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+
+                <a
+                    href="dashboard.html"
+                    class="back-button"
+                >
+
+                    ← العودة للوحة التحكم
+
+                </a>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =========================
+        إضافة صنف
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="card-title">
+
+
+                <div>
+
+
+                    <p>
+
+                        إضافة بيانات جديدة
+
+                    </p>
+
+
+                    <h2>
+
+                        ➕ إضافة صنف جديد
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <form id="productForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- كود الصنف -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            كود الصنف
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="productCode"
+                            placeholder="مثال: GLS-101"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- اسم الصنف -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            اسم الصنف
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="productName"
+                            placeholder="اكتب اسم الصنف"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- المنشأ -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            المنشأ
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="productOrigin"
+                            placeholder="مثال: XYG - مستورد"
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- سعر الصنف -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            سعر الصنف بالجنيه
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="productPrice"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                            placeholder="مثال: 2500"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- الكمية -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            الكمية الافتتاحية
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="productQuantity"
+                            min="0"
+                            value="0"
+                            required
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="main-button"
+                >
+
+                    ➕ إضافة الصنف
+
+                </button>
+
+
+            </form>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        البحث
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="card-title">
+
+
+                <div>
+
+
+                    <p>
+
+                        الوصول السريع
+
+                    </p>
+
+
+                    <h2>
+
+                        🔎 البحث عن صنف
+
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="search-box">
+
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="ابحث بكود الصنف أو اسم الصنف"
+                >
+
+
+                <button
+                    type="button"
+                    id="searchButton"
+                    class="search-button"
+                >
+
+                    بحث
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="showAllButton"
+                    class="secondary-button"
+                >
+
+                    عرض الكل
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+        جدول الأصناف
+        ========================== -->
+
+        <section class="card">
+
+
+            <div class="table-header">
+
+
+                <div>
+
+
+                    <p>
+
+                        جميع بيانات المخزون
+
+                    </p>
+
+
+                    <h2>
+
+                        📋 قائمة الأصناف
+
+                    </h2>
+
+
+                </div>
+
+
+                <div class="table-count">
+
+
+                    عدد الأصناف:
+
+                    <strong
+                        id="productsCount"
+                    >
+
+                        0
+
+                    </strong>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+
+                        <tr>
+
+
+                            <th>
+
+                                الكود
+
+                            </th>
+
+
+                            <th>
+
+                                اسم الصنف
+
+                            </th>
+
+
+                            <th>
+
+                                المنشأ
+
+                            </th>
+
+
+                            <th>
+
+                                سعر الصنف
+
+                            </th>
+
+
+                            <th>
+
+                                الرصيد
+
+                            </th>
+
+
+                            <th>
+
+                                الحالة
+
+                            </th>
+
+
+                            <th>
+
+                                الإجراءات
+
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody id="productsTable">
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+    نافذة تعديل الصنف
+    ========================== -->
+
+    <div
+        id="editModal"
+        class="modal"
+    >
+
+
+        <div class="modal-content">
+
+
+            <div class="modal-header">
+
+
+                <h2>
+
+                    ✏️ تعديل بيانات الصنف
+
+                </h2>
+
+
+                <button
+                    type="button"
+                    id="closeModal"
+                    class="close-button"
+                >
+
+                    ×
+
+                </button>
+
+
+            </div>
+
+
+
+            <form id="editForm">
+
+
+                <input
+                    type="hidden"
+                    id="editProductCode"
+                >
+
+
+                <div class="form-grid">
+
+
+                    <!-- كود الصنف -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            كود الصنف
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="editCode"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- اسم الصنف -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            اسم الصنف
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="editName"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- المنشأ -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            المنشأ
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="editOrigin"
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- سعر الصنف -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            سعر الصنف بالجنيه
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="editPrice"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- الرصيد -->
+
+                    <div class="input-group">
+
+
+                        <label>
+
+                            الرصيد الحالي
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="editQuantity"
+                            min="0"
+                            required
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="main-button"
+                >
+
+                    💾 حفظ التعديلات
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <script src="products.js"></script>
+
+
+</body>
+
+</html>

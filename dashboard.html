@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        لوحة التحكم | نظام إدارة المخزون
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="dashboard.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- القائمة الجانبية -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+             <Img src="image\DR Khaled.png"
+             class="profile-image"
+            width="50px"> 
+
+           
+
+            </div>
+
+
+            <div>
+
+                <h2>
+
+                    DR/Khaled
+
+                </h2>
+
+
+                <p>
+
+                    Auto Glass 
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- روابط النظام -->
+
+        <nav class="sidebar-menu">
+
+
+            <a
+                href="dashboard.html"
+                class="menu-link active"
+            >
+
+                <span>
+
+                    
+
+                </span>
+
+                لوحة التحكم
+
+            </a>
+
+
+
+            <a
+                href="products.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    
+
+                </span>
+
+                إدارة الأصناف
+
+            </a>
+
+
+
+            <a
+                href="movements.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                   
+
+                </span>
+
+                حركات المخزون
+
+            </a>
+
+
+
+            <a
+                href="reports.html"
+                class="menu-link"
+            >
+
+                <span>
+
+                    
+                </span>
+
+                التقارير
+
+            </a>
+
+
+
+            <a
+                href="settings.html"
+                class="menu-link admin-link"
+            >
+
+                <span>
+
+                    ⚙️
+
+                </span>
+
+                إعدادات النظام
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- المستخدم -->
+
+        <div class="sidebar-user">
+
+
+            <div class="user-avatar">
+
+                👤
+
+            </div>
+
+
+            <div>
+
+               
+
+                    ahmed kamel 
+
+                </strong>
+
+
+                <p id="sidebarUserRole">
+
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- محتوى الصفحة -->
+
+    <main class="main-content">
+
+
+        <!-- رأس الصفحة -->
+
+        <header class="topbar">
+
+
+            <div>
+
+
+                <p class="page-small-title">
+
+               
+
+                </p>
+
+
+                <h1>
+
+                DR / Khaled
+
+                </h1>
+
+            </div>
+ 
+
+            <div class="topbar-actions">
+
+
+               
+                    <span id="currentDate">
+
+                    </span>
+
+                </div>
+
+
+               
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- رسالة الترحيب -->
+
+        <section class="welcome-card">
+
+
+            <div>
+
+
+                <p>
+
+                    مرحبًا 
+
+                </p>
+
+
+                <h2 id="welcomeUser">
+
+                    مدير النظام
+
+                </h2>
+
+
+                <span>
+
+                    إليك ملخص حالة المخزون اليوم.
+
+                </span>
+
+            </div>
+
+
+            <div class="welcome-icon">
+
+                
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- بطاقات الإحصائيات -->
+
+        <section class="statistics-grid">
+
+
+            <article class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    📦
+
+                </div>
+
+
+                <div>
+
+                    <p>
+
+                        إجمالي الأصناف
+
+                    </p>
+
+
+                    <h2 id="totalProducts">
+
+                        0
+
+                    </h2>
+
+
+                    <span>
+
+                        صنف مسجل
+
+                    </span>
+
+                </div>
+
+
+            </article>
+
+
+
+            <article class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    📊
+
+                </div>
+
+
+                <div>
+
+                    <p>
+
+                        إجمالي الكميات
+
+                    </p>
+
+
+                    <h2 id="totalQuantity">
+
+                        0
+
+                    </h2>
+
+
+                    <span>
+
+                        قطعة بالمخزن
+
+                    </span>
+
+                </div>
+
+
+            </article>
+
+
+
+            <article class="stat-card warning-card">
+
+
+                <div class="stat-icon">
+
+                    ⚠️
+
+                </div>
+
+
+                <div>
+
+                    <p>
+
+                        أصناف منخفضة
+
+                    </p>
+
+
+                    <h2 id="lowStock">
+
+                        0
+
+                    </h2>
+
+
+                    <span>
+
+                        تحتاج متابعة
+
+                    </span>
+
+                </div>
+
+
+            </article>
+
+
+
+            <article class="stat-card movement-card">
+
+
+                <div class="stat-icon">
+
+                    🔄
+
+                </div>
+
+
+                <div>
+
+                    <p>
+
+                        إجمالي الحركات
+
+                    </p>
+
+
+                    <h2 id="totalMovements">
+
+                        0
+
+                    </h2>
+
+
+                    <span>
+
+                        حركة مسجلة
+
+                    </span>
+
+                </div>
+
+
+            </article>
+
+
+        </section>
+
+
+
+        <!-- الأزرار السريعة -->
+
+        <section class="quick-section">
+
+
+            <div class="section-title">
+
+
+                <div>
+
+                    <p>
+
+                        إجراءات سريعة
+
+                    </p>
+
+
+                    <h2>
+
+                        الوصول السريع
+
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="quick-actions">
+
+
+                <a
+                    href="products.html"
+                    class="quick-button"
+                >
+
+                    <span>
+
+                        ➕
+
+                    </span>
+
+
+                    <div>
+
+                        <strong>
+
+                            إضافة صنف
+
+                        </strong>
+
+
+                        <small>
+
+                            تسجيل صنف جديد
+
+                        </small>
+
+                    </div>
+
+                </a>
+
+
+
+                <a
+                    href="movements.html"
+                    class="quick-button"
+                >
+
+                    <span>
+
+                        🔄
+
+                    </span>
+
+
+                    <div>
+
+                        <strong>
+
+                            تسجيل حركة
+
+                        </strong>
+
+
+                        <small>
+
+                            توريد أو صرف
+
+                        </small>
+
+                    </div>
+
+                </a>
+
+
+
+                <a
+                    href="reports.html"
+                    class="quick-button"
+                >
+
+                    <span>
+
+                        📊
+
+                    </span>
+
+
+                    <div>
+
+                        <strong>
+
+                            عرض التقارير
+
+                        </strong>
+
+
+                        <small>
+
+                            متابعة المخزون
+
+                        </small>
+
+                    </div>
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- آخر الحركات -->
+
+        <section class="recent-section">
+
+
+            <div class="section-title">
+
+
+                <div>
+
+                    <p>
+
+                        آخر العمليات
+
+                    </p>
+
+
+                    <h2>
+
+                        آخر حركات المخزون
+
+                    </h2>
+
+                </div>
+
+
+                <a
+                    href="movements.html"
+                    class="view-all"
+                >
+
+                    عرض الكل ←
+
+                </a>
+
+
+            </div>
+
+
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+
+                        <tr>
+
+                            <th>
+
+                                الصنف
+
+                            </th>
+
+
+                            <th>
+
+                                نوع الحركة
+
+                            </th>
+
+
+                            <th>
+
+                                الكمية
+
+                            </th>
+
+
+                            <th>
+
+                                التاريخ
+
+                            </th>
+
+
+                            <th>
+
+                                المستلم
+
+                            </th>
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody id="recentMovements">
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <script src="dashboard.js"></script>
+
+
+</body>
+
+</html>

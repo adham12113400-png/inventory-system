@@ -1,0 +1,1662 @@
+/* ========================================
+إعدادات عامة
+======================================== */
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+body {
+
+    font-family:
+
+    Arial,
+
+    Tahoma,
+
+    sans-serif;
+
+    background:
+
+    #f3f6f8;
+
+    color:
+
+    #1f2937;
+
+}
+
+
+/* ========================================
+القائمة الجانبية
+======================================== */
+
+.sidebar {
+
+    position: fixed;
+
+    top: 0;
+
+    right: 0;
+
+    width: 270px;
+
+    height: 100vh;
+
+    background:
+
+    #17212b;
+
+    color:
+
+    white;
+
+    padding:
+
+    25px 18px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    z-index: 100;
+
+}
+
+
+.sidebar-logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding:
+
+    5px 10px 25px;
+
+    border-bottom:
+
+    1px solid
+
+    rgba(
+        255,
+        255,
+        255,
+        0.1
+    );
+
+}
+
+
+.profile-image {
+
+   margin: 0 auto;
+    width: 130px;
+
+    height: 130px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 4px solid #00d9ff;
+
+    box-shadow:
+
+    0 0 20px
+
+    rgba(
+        0,
+        217,
+        255,
+        0.6
+    );
+
+}
+
+
+.sidebar-logo h2 {
+
+    font-size:
+
+    19px;
+
+}
+
+
+.sidebar-logo p {
+
+    color:
+
+    #aab5c0;
+
+    font-size:
+
+    13px;
+
+    margin-top:
+
+    5px;
+
+}
+
+
+/* ========================================
+روابط القائمة
+======================================== */
+
+.sidebar-menu {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-top: 28px;
+
+}
+
+
+.menu-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding:
+
+    14px 16px;
+
+    color:
+
+    #c7d0d8;
+
+    text-decoration: none;
+
+    border-radius:
+
+    11px;
+
+    transition:
+
+    0.2s;
+
+}
+
+
+.menu-link:hover {
+
+    background:
+
+    rgba(
+        255,
+        255,
+        255,
+        0.08
+    );
+
+    color:
+
+    white;
+
+}
+
+
+.menu-link.active {
+
+    background:
+
+    #2563eb;
+
+    color:
+
+    white;
+
+}
+
+
+.menu-link span {
+
+    font-size:
+
+    19px;
+
+}
+
+
+/* ========================================
+بيانات المستخدم
+======================================== */
+
+.sidebar-user {
+
+    margin-top: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding:
+
+    17px 10px;
+
+    border-top:
+
+    1px solid
+
+    rgba(
+        255,
+        255,
+        255,
+        0.1
+    );
+
+}
+
+
+.user-avatar {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+
+    #334155;
+
+    border-radius:
+
+    50%;
+
+}
+
+
+.sidebar-user p {
+
+    color:
+
+    #aab5c0;
+
+    font-size:
+
+    12px;
+
+    margin-top:
+
+    5px;
+
+}
+
+
+/* ========================================
+محتوى الصفحة
+======================================== */
+
+.main-content {
+
+    margin-right:
+
+    270px;
+
+    min-height:
+
+    100vh;
+
+    padding:
+
+    30px;
+
+}
+
+
+/* ========================================
+رأس الصفحة
+======================================== */
+
+.topbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom:
+
+    28px;
+
+}
+
+
+.page-small-title {
+
+    color:
+
+    #64748b;
+
+    margin-bottom:
+
+    5px;
+
+}
+
+
+.topbar h1 {
+
+    font-size:
+
+    30px;
+
+}
+
+
+.print-button {
+
+    border:
+
+    none;
+
+    padding:
+
+    13px 20px;
+
+    background:
+
+    #2563eb;
+
+    color:
+
+    white;
+
+    border-radius:
+
+    10px;
+
+    font-family:
+
+    inherit;
+
+    font-size:
+
+    15px;
+
+    font-weight:
+
+    bold;
+
+    cursor:
+
+    pointer;
+
+    transition:
+
+    0.2s;
+
+}
+
+
+.print-button:hover {
+
+    background:
+
+    #1d4ed8;
+
+    transform:
+
+    translateY(
+        -2px
+    );
+
+}
+
+
+/* ========================================
+الإحصائيات العامة
+======================================== */
+
+.statistics {
+
+    display: grid;
+
+    grid-template-columns:
+
+    repeat(
+        4,
+        1fr
+    );
+
+    gap:
+
+    18px;
+
+    margin-bottom:
+
+    25px;
+
+}
+
+
+.stat-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding:
+
+    20px;
+
+    background:
+
+    white;
+
+    border-radius:
+
+    17px;
+
+    box-shadow:
+
+    0 4px 18px
+
+    rgba(
+        0,
+        0,
+        0,
+        0.05
+    );
+
+}
+
+
+.stat-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size:
+
+    24px;
+
+    background:
+
+    #eff6ff;
+
+    border-radius:
+
+    15px;
+
+}
+
+
+.stat-card p {
+
+    color:
+
+    #64748b;
+
+    font-size:
+
+    13px;
+
+    margin-bottom:
+
+    7px;
+
+}
+
+
+.stat-card h2 {
+
+    font-size:
+
+    25px;
+
+}
+
+
+/* ========================================
+ملخص الحركات
+======================================== */
+
+.movement-summary {
+
+    display: grid;
+
+    grid-template-columns:
+
+    repeat(
+        3,
+        1fr
+    );
+
+    gap:
+
+    18px;
+
+    margin-bottom:
+
+    25px;
+
+}
+
+
+.summary-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding:
+
+    21px;
+
+    background:
+
+    #ffffff;
+
+    border-radius:
+
+    17px;
+
+    box-shadow:
+
+    0 4px 18px
+
+    rgba(
+        0,
+        0,
+        0,
+        0.05
+    );
+
+}
+
+
+.summary-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size:
+
+    25px;
+
+    background:
+
+    #f1f5f9;
+
+    border-radius:
+
+    15px;
+
+}
+
+
+.summary-card p {
+
+    color:
+
+    #64748b;
+
+    font-size:
+
+    14px;
+
+    margin-bottom:
+
+    6px;
+
+}
+
+
+.summary-card h2 {
+
+    font-size:
+
+    26px;
+
+}
+
+
+/* ========================================
+البطاقات
+======================================== */
+
+.card {
+
+    background:
+
+    white;
+
+    padding:
+
+    25px;
+
+    margin-bottom:
+
+    25px;
+
+    border-radius:
+
+    17px;
+
+    box-shadow:
+
+    0 4px 18px
+
+    rgba(
+        0,
+        0,
+        0,
+        0.05
+    );
+
+}
+
+
+.card-title {
+
+    margin-bottom:
+
+    20px;
+
+}
+
+
+.card-title p {
+
+    color:
+
+    #64748b;
+
+    font-size:
+
+    13px;
+
+    margin-bottom:
+
+    5px;
+
+}
+
+
+.card-title h2 {
+
+    font-size:
+
+    22px;
+
+}
+
+
+/* ========================================
+فلترة التاريخ
+======================================== */
+
+.date-filter {
+
+    display: grid;
+
+    grid-template-columns:
+
+    1fr 1fr auto auto;
+
+    gap:
+
+    15px;
+
+    align-items:
+
+    end;
+
+}
+
+
+.date-filter div {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.date-filter label {
+
+    font-size:
+
+    14px;
+
+    font-weight:
+
+    bold;
+
+    margin-bottom:
+
+    8px;
+
+}
+
+
+.date-filter input {
+
+    width:
+
+    100%;
+
+    height:
+
+    48px;
+
+    padding:
+
+    0 13px;
+
+    border:
+
+    1px solid
+
+    #d1d5db;
+
+    border-radius:
+
+    10px;
+
+    font-family:
+
+    inherit;
+
+    font-size:
+
+    14px;
+
+    outline:
+
+    none;
+
+}
+
+
+.date-filter input:focus {
+
+    border-color:
+
+    #2563eb;
+
+    box-shadow:
+
+    0 0 0 3px
+
+    rgba(
+        37,
+        99,
+        235,
+        0.1
+    );
+
+}
+
+
+.main-button {
+
+    height:
+
+    48px;
+
+    padding:
+
+    0 20px;
+
+    border:
+
+    none;
+
+    background:
+
+    #2563eb;
+
+    color:
+
+    white;
+
+    border-radius:
+
+    10px;
+
+    font-family:
+
+    inherit;
+
+    font-weight:
+
+    bold;
+
+    cursor:
+
+    pointer;
+
+    transition:
+
+    0.2s;
+
+}
+
+
+.main-button:hover {
+
+    background:
+
+    #1d4ed8;
+
+}
+
+
+.secondary-button {
+
+    height:
+
+    48px;
+
+    padding:
+
+    0 20px;
+
+    border:
+
+    none;
+
+    background:
+
+    #e2e8f0;
+
+    color:
+
+    #334155;
+
+    border-radius:
+
+    10px;
+
+    font-family:
+
+    inherit;
+
+    font-weight:
+
+    bold;
+
+    cursor:
+
+    pointer;
+
+    transition:
+
+    0.2s;
+
+}
+
+
+.secondary-button:hover {
+
+    background:
+
+    #cbd5e1;
+
+}
+
+
+/* ========================================
+ملخص الفترة
+======================================== */
+
+.period-summary {
+
+    display: grid;
+
+    grid-template-columns:
+
+    repeat(
+        4,
+        1fr
+    );
+
+    gap:
+
+    18px;
+
+    margin-bottom:
+
+    25px;
+
+}
+
+
+.period-summary div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    padding:
+
+    20px;
+
+    background:
+
+    #17212b;
+
+    color:
+
+    white;
+
+    border-radius:
+
+    15px;
+
+}
+
+
+.period-summary span {
+
+    color:
+
+    #cbd5e1;
+
+    font-size:
+
+    13px;
+
+}
+
+
+.period-summary strong {
+
+    font-size:
+
+    26px;
+
+}
+
+
+/* ========================================
+رأس الجداول
+======================================== */
+
+.table-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap:
+
+    20px;
+
+    margin-bottom:
+
+    20px;
+
+}
+
+
+.table-header p {
+
+    color:
+
+    #64748b;
+
+    font-size:
+
+    13px;
+
+    margin-bottom:
+
+    5px;
+
+}
+
+
+.table-header h2 {
+
+    font-size:
+
+    22px;
+
+}
+
+
+.table-count {
+
+    padding:
+
+    10px 15px;
+
+    background:
+
+    #eff6ff;
+
+    color:
+
+    #1d4ed8;
+
+    border-radius:
+
+    10px;
+
+}
+
+
+/* ========================================
+الجداول
+======================================== */
+
+.table-container {
+
+    width:
+
+    100%;
+
+    overflow-x:
+
+    auto;
+
+}
+
+
+table {
+
+    width:
+
+    100%;
+
+    min-width:
+
+    850px;
+
+    border-collapse:
+
+    collapse;
+
+}
+
+
+th {
+
+    padding:
+
+    15px;
+
+    background:
+
+    #f8fafc;
+
+    color:
+
+    #64748b;
+
+    text-align:
+
+    right;
+
+    white-space:
+
+    nowrap;
+
+    font-size:
+
+    13px;
+
+}
+
+
+td {
+
+    padding:
+
+    16px 15px;
+
+    border-bottom:
+
+    1px solid
+
+    #e5e7eb;
+
+    white-space:
+
+    nowrap;
+
+    font-size:
+
+    14px;
+
+}
+
+
+tbody tr {
+
+    transition:
+
+    0.2s;
+
+}
+
+
+tbody tr:hover {
+
+    background:
+
+    #f8fafc;
+
+}
+
+
+/* ========================================
+حالات المخزون
+======================================== */
+
+.status {
+
+    display:
+
+    inline-block;
+
+    padding:
+
+    6px 12px;
+
+    border-radius:
+
+    20px;
+
+    font-size:
+
+    13px;
+
+    font-weight:
+
+    bold;
+
+}
+
+
+.status-low {
+
+    background:
+
+    #fef3c7;
+
+    color:
+
+    #92400e;
+
+}
+
+
+.status-empty {
+
+    background:
+
+    #fee2e2;
+
+    color:
+
+    #b91c1c;
+
+}
+
+
+/* ========================================
+حركات التوريد والصرف
+======================================== */
+
+.movement-type {
+
+    display:
+
+    inline-block;
+
+    padding:
+
+    6px 12px;
+
+    border-radius:
+
+    20px;
+
+    font-size:
+
+    13px;
+
+    font-weight:
+
+    bold;
+
+}
+
+
+.movement-in {
+
+    background:
+
+    #dcfce7;
+
+    color:
+
+    #15803d;
+
+}
+
+
+.movement-out {
+
+    background:
+
+    #fee2e2;
+
+    color:
+
+    #b91c1c;
+
+}
+
+
+.quantity-in {
+
+    color:
+
+    #15803d;
+
+    font-weight:
+
+    bold;
+
+}
+
+
+.quantity-out {
+
+    color:
+
+    #dc2626;
+
+    font-weight:
+
+    bold;
+
+}
+
+
+/* ========================================
+عدم وجود بيانات
+======================================== */
+
+.empty-row {
+
+    text-align:
+
+    center;
+
+    color:
+
+    #94a3b8;
+
+    padding:
+
+    35px;
+
+}
+
+
+/* ========================================
+الشاشات المتوسطة
+======================================== */
+
+@media (
+    max-width: 1250px
+) {
+
+    .statistics {
+
+        grid-template-columns:
+
+        1fr 1fr;
+
+    }
+
+
+    .period-summary {
+
+        grid-template-columns:
+
+        1fr 1fr;
+
+    }
+
+
+    .date-filter {
+
+        grid-template-columns:
+
+        1fr 1fr;
+
+    }
+
+
+    .date-filter button {
+
+        width:
+
+        100%;
+
+    }
+
+}
+
+
+/* ========================================
+التابلت
+======================================== */
+
+@media (
+    max-width: 850px
+) {
+
+    .sidebar {
+
+        position:
+
+        relative;
+
+        width:
+
+        100%;
+
+        height:
+
+        auto;
+
+    }
+
+
+    .sidebar-menu {
+
+        flex-direction:
+
+        row;
+
+        overflow-x:
+
+        auto;
+
+        padding-bottom:
+
+        5px;
+
+    }
+
+
+    .menu-link {
+
+        white-space:
+
+        nowrap;
+
+    }
+
+
+    .sidebar-user {
+
+        display:
+
+        none;
+
+    }
+
+
+    .main-content {
+
+        margin-right:
+
+        0;
+
+        padding:
+
+        18px;
+
+    }
+
+
+    .topbar {
+
+        align-items:
+
+        flex-start;
+
+        flex-direction:
+
+        column;
+
+    }
+
+
+    .print-button {
+
+        width:
+
+        100%;
+
+    }
+
+
+    .movement-summary {
+
+        grid-template-columns:
+
+        1fr;
+
+    }
+
+}
+
+
+/* ========================================
+الموبايل
+======================================== */
+
+@media (
+    max-width: 550px
+) {
+
+    .main-content {
+
+        padding:
+
+        12px;
+
+    }
+
+
+    .card {
+
+        padding:
+
+        18px;
+
+    }
+
+
+    .topbar h1 {
+
+        font-size:
+
+        25px;
+
+    }
+
+
+    .statistics {
+
+        grid-template-columns:
+
+        1fr;
+
+    }
+
+
+    .period-summary {
+
+        grid-template-columns:
+
+        1fr;
+
+    }
+
+
+    .date-filter {
+
+        grid-template-columns:
+
+        1fr;
+
+    }
+
+
+    .table-header {
+
+        align-items:
+
+        flex-start;
+
+        flex-direction:
+
+        column;
+
+    }
+
+}
+
+
+/* ========================================
+إعدادات الطباعة
+======================================== */
+
+@media print {
+
+    body {
+
+        background:
+
+        white;
+
+    }
+
+
+    .sidebar {
+
+        display:
+
+        none;
+
+    }
+
+
+    .main-content {
+
+        margin:
+
+        0;
+
+        padding:
+
+        10px;
+
+    }
+
+
+    .print-button,
+
+    .date-filter {
+
+        display:
+
+        none;
+
+    }
+
+
+    .card {
+
+        box-shadow:
+
+        none;
+
+        border:
+
+        1px solid
+
+        #d1d5db;
+
+        break-inside:
+
+        avoid;
+
+    }
+
+
+    .statistics,
+
+    .movement-summary,
+
+    .period-summary {
+
+        break-inside:
+
+        avoid;
+
+    }
+
+}
